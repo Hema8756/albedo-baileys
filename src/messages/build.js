@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { Boom } from '@hapi/boom';
 import { createHash, randomBytes } from 'crypto';
 import { zip } from 'fflate';
@@ -409,7 +409,7 @@ const readStickerPackMedia = async (label, media, options, maxBytes, maxWebpByte
     return Buffer.concat(chunks, length);
 };
 const prepareStickerPackMessage = async (message, options) => {
-    const { cover, stickers = [], name = '📦 Sticker Pack', publisher = 'GitHub: rexxhayanasi', description = '🏷️ rexxhayanasi/elaina' } = message;
+    const { cover, stickers = [], name = '📦 Sticker Pack', publisher = 'GitHub: Hema8756', description = '🏷️ Hema8756/albedo' } = message;
     if (stickers.length > 60) {
         throw new Boom('Sticker pack exceeds the maximum limit of 60 stickers', { statusCode: 400 });
     }

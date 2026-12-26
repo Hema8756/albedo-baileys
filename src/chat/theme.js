@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { Boom } from '@hapi/boom';
 import { promises as fs } from 'fs';
 import { tmpdir } from 'os';
@@ -317,7 +317,7 @@ const prepareWallpaper = async (wallpaper, options) => {
     if (!isGif(source) && !isVideo(source)) {
         return source;
     }
-    const directory = await fs.mkdtemp(join(tmpdir(), 'elaina-chat-wallpaper-'));
+    const directory = await fs.mkdtemp(join(tmpdir(), 'albedo-chat-wallpaper-'));
     try {
         const sourcePath = join(directory, 'source');
         await fs.writeFile(sourcePath, source);

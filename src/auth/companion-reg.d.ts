@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 export function getCompanionWebClientType(browser: [any, any]): number;
 export function getCompanionPlatformId(browser: any, spoofAndroid?: boolean): string;
 export function getPairingCodePlatform(browser: any, spoofAndroid?: boolean): { id: string; display: string };

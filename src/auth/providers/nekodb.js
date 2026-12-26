@@ -2,7 +2,7 @@ import { proto } from '../../../WAProto/index.js'
 import { initAuthCreds } from '../utils.js'
 import { BufferJSON } from '../../internal/generics.js'
 
-export async function useNekoDBAuth(db, collectionName = 'baileys_elaina_auth') {
+export async function useNekoDBAuth(db, collectionName = 'baileys_albedo_auth') {
     if (!db || typeof db.collection !== 'function') {
         throw new Error(
             'useNekoDBAuth: argumen pertama harus instance NekoDB yang terkoneksi'

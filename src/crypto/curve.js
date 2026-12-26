@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { createPrivateKey, createPublicKey } from 'node:crypto';
 import { calculateAgreement as rustCalculateAgreement, calculateSignature as rustCalculateSignature, generateKeyPair as generateRustKeyPair, verifySignature as verifyRustSignature } from '@rexxhayanasidev/wangcap-id-bridge';
 

@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { Boom } from '@hapi/boom';
 import { expandAppStateKeys, generateContentMac, generateIndexMac, generatePatchMac as generatePatchMacBridge, generateSnapshotMac as generateSnapshotMacBridge } from '@rexxhayanasidev/wangcap-id-bridge';
 import { proto } from '../../WAProto/index.js';

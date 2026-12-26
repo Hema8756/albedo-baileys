@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { runFfmpeg } from './ffmpeg.js';
 import { STICKER_SIZE, VIDEO_WEBP_QUALITY } from '../constants.js';
 

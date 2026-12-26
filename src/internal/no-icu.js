@@ -72,7 +72,7 @@ export const patchTextDecoderForNoIcu = (scope = globalThis, versions = process.
         return false;
     }
     const NativeTextDecoder = scope.TextDecoder;
-    if (NativeTextDecoder.__elainaNoIcuSafe) {
+    if (NativeTextDecoder.__albedoNoIcuSafe) {
         return false;
     }
     const SafeTextDecoder = class TextDecoder extends NativeTextDecoder {
@@ -120,7 +120,7 @@ export const patchTextDecoderForNoIcu = (scope = globalThis, versions = process.
             return super.decode(input, options);
         }
     };
-    Object.defineProperty(SafeTextDecoder, '__elainaNoIcuSafe', { value: true });
+    Object.defineProperty(SafeTextDecoder, '__albedoNoIcuSafe', { value: true });
     scope.TextDecoder = SafeTextDecoder;
     return true;
 };
