@@ -1,73 +1,158 @@
 <div align="center">
 
-<h1>🖤 albedo-baileys</h1>
+# albedo-baileys
 
-<p><em>مكتبة WhatsApp Web API قوية وأنيقة، بتاعة <b>ꜱɪʀ ʙᴀʀʜᴏᴏᴍ</b> — ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁</em></p>
-<p><em>A powerful, elegant WhatsApp Web API library by <b>ꜱɪʀ ʙᴀʀʜᴏᴏᴍ</b> — ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁</em></p>
+**A refined WhatsApp Web API library for Node.js**
+
+**مكتبة أنيقة لواجهة واتساب ويب على Node.js**
 
 <p>
-  <img src="https://img.shields.io/badge/license-MIT-success?style=for-the-badge" alt="MIT License" />
-  <img src="https://img.shields.io/badge/Node.js-%3E%3D20-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js >= 20" />
-  <img src="https://img.shields.io/badge/MessageBuilder-v4.7-7F5AF0?style=for-the-badge" alt="MessageBuilder v4.7" />
-  <img src="https://img.shields.io/badge/WhatsApp-Web%20API-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp Web API" />
+  <a href="https://www.npmjs.com/package/albedo-baileys"><img src="https://img.shields.io/npm/v/albedo-baileys?style=flat-square&color=111111&label=npm" alt="npm version" /></a>
+  <img src="https://img.shields.io/badge/Node.js-%3E%3D20-111111?style=flat-square" alt="Node.js 20 or later" />
+  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license" />
+</p>
+
+<p>
+  <a href="#english">English</a> ·
+  <a href="#العربية">العربية</a> ·
+  <a href="https://www.npmjs.com/package/albedo-baileys">npm</a> ·
+  <a href="https://github.com/Hema8756/albedo-baileys/issues">Issues</a>
 </p>
 
 </div>
 
 ---
 
-> [!IMPORTANT]
-> **albedo-baileys** is an unofficial WhatsApp Web API library. It is not affiliated with, authorized, maintained, sponsored, or endorsed by WhatsApp or Meta. Use it responsibly and in compliance with WhatsApp's Terms of Service and all applicable laws.
+## English
 
-## ✨ المميزات | Features
+### Overview
 
-- 🧩 **MessageBuilder مدمج** — أزرار، قوائم، Carousel، وAIRich
-- 🔘 **رسائل تفاعلية** — Buttons / ButtonV2 / Native Flow / List Messages
-- 🎠 **Carousel** — بطاقات متعددة بصور وأزرار
-- 📦 **Sticker Packs** — إرسال حزم ملصقات كاملة
-- 🔐 **جلسات مرنة** — حفظ حالة الاتصال وربط برقم الهاتف (Pairing Code)
-- ⚡ **أداء سريع** — Node.js 20+
-- 🛠️ **توافق مستمر** — تحديثات أول بأول مع WhatsApp Web
+**albedo-baileys** is a carefully maintained WhatsApp Web API library with a built-in MessageBuilder, rich interactive messages, and modern multi-device support. It is designed for developers who want a clean foundation for WhatsApp bots and automation — without giving up control.
 
-## 📥 التثبيت | Installation
+### Highlights
+
+| Capability | Description |
+| --- | --- |
+| **MessageBuilder** | Build buttons, lists, carousels, and rich messages with a clear, expressive API. |
+| **Interactive messages** | Buttons, ButtonV2, native-flow messages, and list messages. |
+| **Carousel** | Multi-card messages with images, text, and actions. |
+| **Sticker packs** | Send complete sticker packs as a single message. |
+| **Flexible sessions** | Persistent auth state with QR or pairing-code sign-in. |
+| **Modern runtime** | ESM-first, with TypeScript types included. Requires Node.js 20 or later. |
+
+### Installation
 
 ```bash
-npm install github:Hema8756/albedo-baileys
+npm install albedo-baileys
 ```
 
-## 🚀 بداية سريعة | Quick Start
+### Quick start
 
 ```js
 import makeWASocket, { useMultiFileAuthState } from 'albedo-baileys'
 
 const { state, saveCreds } = await useMultiFileAuthState('session')
-const sock = makeWASocket({ auth: state, printQRInTerminal: true })
+
+const sock = makeWASocket({
+  auth: state,
+  printQRInTerminal: true,
+})
+
 sock.ev.on('creds.update', saveCreds)
+
 sock.ev.on('connection.update', ({ connection }) => {
-  if (connection === 'open') console.log('🖤 Albedo connected!')
+  if (connection === 'open') {
+    console.log('albedo-baileys connected')
+  }
 })
 ```
 
-## 🗺️ خطتنا | Roadmap
+### Project direction
 
-- [ ] نشر `albedo-baileys` على npm
-- [ ] إزالة رابط DONATE_URL الافتراضي من الرسائل
-- [ ] تحديثات وتوافق مستمر مع WhatsApp Web
-- [ ] توثيق عربي كامل وأمثلة جاهزة
-- [ ] تحسينات خاصة لبوت Albedo
+- Keep compatibility current with WhatsApp Web.
+- Refine the MessageBuilder experience and its documentation.
+- Expand practical examples in English and Arabic.
+- Improve the Albedo bot experience built on this library.
 
-## 📄 الرخصة | License
+### Disclaimer
 
-[MIT](LICENSE)
-
-© إبراهيم ꜱɪʀ ʙᴀʀʜᴏᴏᴍ — ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁
-
-<small>Portions of this software are subject to the MIT license notices retained in LICENSE / NOTICE.</small>
+albedo-baileys is an unofficial library. It is not affiliated with, authorized, maintained, sponsored, or endorsed by WhatsApp or Meta. Use it responsibly and in compliance with WhatsApp's Terms of Service and all applicable laws.
 
 ---
 
-<div align="center">
+## العربية
 
-**🖤 albedo-baileys — by ꜱɪʀ ʙᴀʀʜᴏᴏᴍ ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁**
+<div dir="rtl">
+
+### نظرة عامة
+
+**albedo-baileys** مكتبة مُصانة بعناية لواجهة واتساب ويب، فيها MessageBuilder مدمج ورسائل تفاعلية غنية ودعم حديث لتعدد الأجهزة. صُممت للمطورين الذين يريدون أساسًا نظيفًا لبوتات واتساب والأتمتة، مع بقاء التحكم الكامل في أيديهم.
+
+### أبرز المميزات
+
+| الإمكانية | الوصف |
+| --- | --- |
+| **MessageBuilder** | بناء الأزرار والقوائم والـCarousel والرسائل الغنية بواجهة واضحة ومعبّرة. |
+| **رسائل تفاعلية** | أزرار وButtonV2 ورسائل Native Flow وقوائم تفاعلية. |
+| **Carousel** | رسائل متعددة البطاقات بالصور والنصوص والإجراءات. |
+| **حزم الملصقات** | إرسال حزمة ملصقات كاملة في رسالة واحدة. |
+| **جلسات مرنة** | حفظ حالة الاتصال مع تسجيل الدخول برمز QR أو كود الربط. |
+| **بيئة حديثة** | ESM أولًا مع أنواع TypeScript مدمجة، وتتطلب Node.js 20 أو أحدث. |
+
+### التثبيت
 
 </div>
+
+```bash
+npm install albedo-baileys
+```
+
+<div dir="rtl">
+
+### بداية سريعة
+
+</div>
+
+```js
+import makeWASocket, { useMultiFileAuthState } from 'albedo-baileys'
+
+const { state, saveCreds } = await useMultiFileAuthState('session')
+
+const sock = makeWASocket({
+  auth: state,
+  printQRInTerminal: true,
+})
+
+sock.ev.on('creds.update', saveCreds)
+
+sock.ev.on('connection.update', ({ connection }) => {
+  if (connection === 'open') {
+    console.log('albedo-baileys connected')
+  }
+})
+```
+
+<div dir="rtl">
+
+### اتجاه المشروع
+
+- الحفاظ على التوافق المستمر مع واتساب ويب.
+- تطوير تجربة MessageBuilder وتوثيقها.
+- توسيع الأمثلة العملية بالعربية والإنجليزية.
+- تحسين تجربة بوت Albedo المبني على هذه المكتبة.
+
+### تنبيه
+
+هذه مكتبة غير رسمية، وليست تابعة لواتساب أو Meta ولا معتمدة منهما. استخدمها بمسؤولية وبما يتوافق مع شروط خدمة واتساب والقوانين المعمول بها.
+
+</div>
+
+---
+
+## License
+
+[MIT](LICENSE)
+
+© ꜱɪʀ ʙᴀʀʜᴏᴏᴍ — ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁
+
+<small>Portions of this software are subject to the MIT license notices retained in LICENSE / NOTICE.</small>
