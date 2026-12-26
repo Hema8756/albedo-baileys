@@ -43,6 +43,11 @@
 | **Performance** | LRU cache, async memoization, and concurrency limiting built in. |
 | **Modern runtime** | ESM-first, with TypeScript types included. Requires Node.js 20 or later. |
 
+### What's new in 1.8.0
+
+- **Official Baileys sync, second wave** — the remaining compatible surface from official WhiskeySockets/Baileys 7.3.1, adapted in plain JavaScript so existing bots keep working: JID helpers (`isLidJid`, `isPnJid`, `normalizeUserJid`, `normalizeUsername`), message helpers (`unwrapMessage`, `getFutureProofMessage`, `isViewOnceContent`, `wrapContent`, `validatePoll`, `validateEvent`), a public-URL safety guard (`assertPublicHttpUrl`), cache/lock utilities (`TtlCache`, `LiveMap`, `makeBoundedLRU`, `makeLockManager`, `makeMultiKeyMutex`, `mapYielding`), binary helpers (`encodeVarint` / `decodeVarint`), auth-state migration (`migrateAuthState`), and official socket method aliases (`attachOfficialAliases`, e.g. `groupJoinByCode`, `groupMetadataBatch`, `waitForConnectionUpdate`, `markPlayed`).
+- The official Rust/WASM/TypeScript core was not copied; protocol features already present in albedo-baileys stay as they are. Upstream credit is preserved in `NOTICE.md`.
+
 ### What's new in 1.7.0
 
 - **Official Baileys sync** — compared against official WhiskeySockets/Baileys 7.3.1 and added the missing compatible helpers: `normalizePhoneNumber` / `phoneToJid`, `createReconnectPolicy` (smart backoff, no retry after logout), `createMessageDedupe`, `createScheduledSender` (schedule, cancel, and list messages), `extractMessageText`, and `isStatusJid`.
@@ -134,6 +139,11 @@ albedo-baileys is an unofficial library. It is not affiliated with, authorized, 
 | **قوالب وحماية** | قوالب عربي/إنجليزي جاهزة وإرسال بتأخير ذكي ضد نمط السبام. |
 | **أداء** | كاش LRU ومنع تكرار الشغل وتحديد التزامن مدمجين. |
 | **بيئة حديثة** | ESM أولًا مع أنواع TypeScript مدمجة، وتتطلب Node.js 20 أو أحدث. |
+
+### جديد إصدار 1.8.0
+
+- **مزامنة رسمية، الدفعة التانية** — باقي سطح مكتبة Baileys الرسمية 7.3.1 المتوافق، متكيّف بجافاسكريبت عادية عشان البوتات الحالية تفضل شغالة: مساعدات JID وأسماء مستخدمين، فك تغليف الرسائل والتحقق من الاستطلاعات والأحداث، حماية الروابط العامة، كاش وأقفال، ترحيل جلسة تسجيل الدخول، وأسماء دوال رسمية بديلة على السوكت.
+- الكور الرسمي Rust/WASM/TypeScript ما اتنسخش؛ المميزات البروتوكولية الموجودة أصلًا في albedo-baileys زي ما هي، وحقوق المصدر محفوظة في `NOTICE.md`.
 
 ### جديد إصدار 1.7.0
 

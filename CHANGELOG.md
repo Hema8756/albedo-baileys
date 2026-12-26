@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.8.0
+
+- **Official Baileys sync, second wave** — remaining compatible surface from
+  official WhiskeySockets/Baileys 7.3.1 adapted in plain JavaScript: JID and
+  username helpers, message unwrap/validation helpers, `assertPublicHttpUrl`
+  safety guard, `TtlCache`/`LiveMap`/lock utilities, varint helpers,
+  `migrateAuthState`, and `attachOfficialAliases` for official socket method
+  names. The Rust/WASM/TypeScript core was not copied, so existing bots keep
+  working unchanged. Upstream credit: WhiskeySockets/Baileys (MIT), see
+  `NOTICE.md`.
+- Tests in `test/official-sync-2.test.js`.
+
 ## 1.7.0
 
 - **Official Baileys sync** — compared textually against the official
