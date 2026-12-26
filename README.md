@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><img src="docs/assets/albedo-baileys-banner.svg" alt="albedo-baileys" width="720" /></p>
+
 # albedo-baileys
 
 **A refined WhatsApp Web API library for Node.js**
