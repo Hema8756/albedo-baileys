@@ -258,7 +258,7 @@ test('a2ui-form', async () => {
     const sock = { user: { id: '1@s.whatsapp.net' }, relayMessage: async (jid, message, opts) => { calls.push({ jid, message, opts }); } };
     const sent = await sendA2UIForm(sock, '2@s.whatsapp.net', [form, satisfaction, improve, feedback], {
         body: 'How was your experience? Tap below to open the form.',
-        footer: 'Elaina',
+        footer: 'Albedo',
         button: 'Open form',
         contextInfo: { isForwarded: true, forwardingScore: 1 }
     });
@@ -266,7 +266,7 @@ test('a2ui-form', async () => {
     assert.equal(calls.length, 1);
     const interactive = calls[0].message.interactiveMessage;
     assert.equal(interactive.body.text, 'How was your experience? Tap below to open the form.');
-    assert.equal(interactive.footer.text, 'Elaina');
+    assert.equal(interactive.footer.text, 'Albedo');
     assert.deepEqual(JSON.parse(interactive.nativeFlowMessage.messageParamsJson), payload);
     assert.equal(interactive.nativeFlowMessage.buttons[0].name, 'form_message');
     assert.equal(interactive.nativeFlowMessage.messageVersion, 1);
@@ -771,7 +771,7 @@ test('a2ui-bloks-rich', async () => {
     const components = [
         a2uiColumn('root', ['img', 't1']),
         a2uiImage('img', 'https://files.catbox.moe/5hojci.jpg'),
-        a2uiText('t1', 'Elaina Bot')
+        a2uiText('t1', 'Albedo Bot')
     ];
 
     const section = buildA2UISection(components, { uuid: 'u-1' });
@@ -800,7 +800,7 @@ test('a2ui-bloks-rich', async () => {
     assert.equal(info.a2ui.root, 'root');
     assert.equal(info.a2ui.components.length, 3);
     assert.equal(info.a2ui.catalogId, undefined);
-    assert.equal(info.text, 'Elaina Bot');
+    assert.equal(info.text, 'Albedo Bot');
 
     await assert.rejects(() => sendA2UIBloks(null, '2@s.whatsapp.net', components), TypeError);
     await assert.rejects(() => sendA2UIBloks(sock, '', components), TypeError);
@@ -1934,7 +1934,7 @@ test('airich-verification-flag', async () => {
      * The default now omits the proof entirely, so the state is UNKNOWN and that branch is
      * never reached. build() reports which of the three shapes went out.
      */
-    const omitted = await new AIRich({}).setTitle('Elaina AI').addMetadata('Sumber: BMKG').build('628@s.whatsapp.net');
+    const omitted = await new AIRich({}).setTitle('Albedo AI').addMetadata('Sumber: BMKG').build('628@s.whatsapp.net');
     assert.equal(omitted.aiVerification, 'omitted', 'the default no longer ships a fake proof');
     assert.equal('verificationMetadata' in omitted.message.messageContextInfo.botMetadata, false, 'no proof field at all → state UNKNOWN, not FAILED');
 

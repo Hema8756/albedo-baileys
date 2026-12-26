@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSharableEventCreateInput, buildSharableEventGetInput, buildSharableEventIdInput, buildSharableEventInvitationsInput, buildSharableEventInviteLinkInput, buildSharableEventListInput, buildSharableEventPlaceSearchInput, buildSharableEventReconcileInput, buildSharableEventRsvpInput, buildSharableEventUpdateInput } from '../src/Socket/sharable-events.js';

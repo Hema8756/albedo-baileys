@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
@@ -107,7 +107,7 @@ test('issue tc token stores the sender timestamp', async () => {
     assert.deepEqual(JSON.parse(Buffer.from(index.token).toString()), ['123@lid']);
 });
 
-test('vendor voip host builds from the elaina socket', async () => {
+test('vendor voip host builds from the albedo socket', async () => {
     const sock = {
         authState: { creds: { me: { id: '456:2@s.whatsapp.net', lid: '123:2@lid' }, account: null }, keys: makeTokenStore() },
         signalRepository: {

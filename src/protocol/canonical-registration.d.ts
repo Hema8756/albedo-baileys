@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 export const CANONICAL_NONCE_INFO: string;
 export const CANONICAL_METADATA_TAG: string;
 export const CANONICAL_ALGORITHM: string;

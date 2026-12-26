@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { createDecipheriv } from 'crypto';
 import { hkdf } from '../crypto/index.js';
 import { getBinaryNodeChild } from '../WABinary/index.js';

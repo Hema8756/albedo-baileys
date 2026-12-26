@@ -47,7 +47,7 @@ test('usync-username-reverse-parse', () => {
         attrs: { type: 'result' },
         content: [{ tag: 'usync', attrs: {}, content: [{ tag: 'list', attrs: {}, content: [
             { tag: 'user', attrs: { jid: '628123@s.whatsapp.net' }, content: [{ tag: 'username', attrs: {}, content: 'rexx' }] },
-            { tag: 'user', attrs: { jid: '628999@s.whatsapp.net' }, content: [{ tag: 'username', attrs: {}, content: 'elaina' }] }
+            { tag: 'user', attrs: { jid: '628999@s.whatsapp.net' }, content: [{ tag: 'username', attrs: {}, content: 'albedo' }] }
         ] }] }]
     };
     const parsed = q.parseUSyncQueryResult(result);
@@ -56,17 +56,17 @@ test('usync-username-reverse-parse', () => {
         .map(({ username, id }) => ({ jid: id, username }));
     assert.deepEqual(mapped, [
         { jid: '628123@s.whatsapp.net', username: 'rexx' },
-        { jid: '628999@s.whatsapp.net', username: 'elaina' }
+        { jid: '628999@s.whatsapp.net', username: 'albedo' }
     ]);
 });
 
 test('usync-contact-username-nodes', () => {
     const q = new USyncQuery().withContactProtocol();
     q.withUser(new USyncUser().withUsername('rexx').withUsernameKey('1234'));
-    q.withUser(new USyncUser().withUsername('elaina'));
+    q.withUser(new USyncUser().withUsername('albedo'));
     const proto = q.protocols[0];
     assert.deepEqual(proto.getUserElement(q.users[0]), { tag: 'contact', attrs: { username: 'rexx', pin: '1234' } });
-    assert.deepEqual(proto.getUserElement(q.users[1]), { tag: 'contact', attrs: { username: 'elaina' } });
+    assert.deepEqual(proto.getUserElement(q.users[1]), { tag: 'contact', attrs: { username: 'albedo' } });
 });
 
 test('username-validation', () => {
@@ -156,17 +156,17 @@ test('username-notification-payloads', () => {
     assert.equal(normalizeUsernameJid(''), null);
 
     const set = parseUsernameNotification('UsernameSetNotification', {
-        xwa2_notify_username_on_change: { username: 'elaina', lid: '123456@lid' }
+        xwa2_notify_username_on_change: { username: 'albedo', lid: '123456@lid' }
     });
     assert.equal(set.id, '123456@lid');
-    assert.equal(set.username, 'elaina');
+    assert.equal(set.username, 'albedo');
     assert.equal(set.self, false);
 
     const del = parseUsernameNotification('UsernameDeleteNotification', {
-        xwa2_notify_username_delete: { lid: '123456@lid', display_name: 'Elaina' }
+        xwa2_notify_username_delete: { lid: '123456@lid', display_name: 'Albedo' }
     });
     assert.equal(del.username, null);
-    assert.equal(del.displayName, 'Elaina');
+    assert.equal(del.displayName, 'Albedo');
 
     const sideSub = parseUsernameNotification('UsernameUpdateNotification', {
         xwa2_notify_username_on_update_side_sub: { hash: 'abc123' }
@@ -177,18 +177,18 @@ test('username-notification-payloads', () => {
     const sync = parseUsernameNotification('AccountSyncUsernameNotification', {
         xwa2_notify_wa_user: {
             lid_jid: '999@lid',
-            username_info: { username: 'elaina', state: 'ACTIVE', pin: '1234', context: 'USER_INPUT' }
+            username_info: { username: 'albedo', state: 'ACTIVE', pin: '1234', context: 'USER_INPUT' }
         }
     });
     assert.equal(sync.id, '999@lid');
-    assert.equal(sync.username, 'elaina');
+    assert.equal(sync.username, 'albedo');
     assert.equal(sync.state, 'ACTIVE');
     assert.equal(sync.pin, '1234');
     assert.equal(sync.self, true);
     assert.equal(sync.hasInfo, true);
 
     const badPin = parseUsernameNotification('AccountSyncUsernameNotification', {
-        xwa2_notify_wa_user: { lid_jid: '999@lid', username_info: { username: 'elaina', pin: '12' } }
+        xwa2_notify_wa_user: { lid_jid: '999@lid', username_info: { username: 'albedo', pin: '12' } }
     });
     assert.equal(badPin.pin, null);
 

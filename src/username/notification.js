@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { isUsernamePin } from './index.js';
 
 const readString = (value) => (typeof value === 'string' && value.trim().length > 0 ? value.trim() : null);

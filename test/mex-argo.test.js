@@ -195,8 +195,8 @@ test('argo codec round-trips all scalar, block, nullable, omittable, and flag co
 
     const payloadValue = {
         data: {
-            str: 'elaina-baileys',
-            strRepeat: 'elaina-baileys',
+            str: 'albedo-baileys',
+            strRepeat: 'albedo-baileys',
             flagTrue: true,
             flagFalse: false,
             count: -42,
@@ -301,7 +301,7 @@ test('argo self-describing payload decodes arbitrary MEX queries without pre-reg
         {
             data: {
                 xwa2_username_get: {
-                    username: 'elaina_dev',
+                    username: 'albedo_dev',
                     available: true
                 }
             }
@@ -321,7 +321,7 @@ test('argo self-describing payload decodes arbitrary MEX queries without pre-reg
         }),
         () => 'tag-2'
     );
-    assert.deepEqual(response, { username: 'elaina_dev', available: true });
+    assert.deepEqual(response, { username: 'albedo_dev', available: true });
 });
 
 test('argo wire type store round-trip and full newsletterMetadata decoding via loadArgoWireTypeStore', async () => {
@@ -346,7 +346,7 @@ test('argo wire type store round-trip and full newsletterMetadata decoding via l
                     state: { type: 'ACTIVE' },
                     thread_metadata: {
                         creation_time: '1700000000',
-                        name: { id: '1', text: 'Elaina Updates', update_time: '1700000001' },
+                        name: { id: '1', text: 'Albedo Updates', update_time: '1700000001' },
                         subscribers_count: 15420,
                         verification: 'VERIFIED'
                     },
@@ -553,7 +553,7 @@ test('parseMexNotificationPayload decodes JSON and Argo notification payloads', 
 });
 
 test('verifyargo script decodes binary .argo wire type stores structurally', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'elaina-verifyargo-'));
+    const dir = mkdtempSync(join(tmpdir(), 'albedo-verifyargo-'));
     try {
         const argoFile = join(dir, 'sample.argo');
         const storeBytes = encodeArgoWireTypeStore({

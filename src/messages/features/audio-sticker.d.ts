@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 export type AudioStickerMedia = string | URL | Buffer | Uint8Array | import('stream').Readable;
 export type AudioStickerMessage = import('../../../WAProto/index.js').proto.IMessage | {
     message?: import('../../../WAProto/index.js').proto.IMessage;

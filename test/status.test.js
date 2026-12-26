@@ -43,9 +43,9 @@ test('status-stickers', async () => {
         assert.equal(location.location.name, 'Jakarta');
         assert.deepEqual(location.polygonVertices[0], { x: STICKER_DEFAULT_AREA.x, y: STICKER_DEFAULT_AREA.y });
 
-        const channel = channelSticker({ jid: '120363000000000000@newsletter', name: 'Elaina' });
+        const channel = channelSticker({ jid: '120363000000000000@newsletter', name: 'Albedo' });
         assert.equal(channel.newsletter.newsletterJid, '120363000000000000@newsletter');
-        assert.equal(channel.newsletter.newsletterName, 'Elaina');
+        assert.equal(channel.newsletter.newsletterName, 'Albedo');
         assert.equal(channel.newsletter.serverMessageId, 0);
 
         const link = linkSticker({ url: 'https://example.com', title: 'Baca' });
@@ -124,7 +124,7 @@ test('status-stickers', async () => {
     {
         const stickers = normalizeStickers([
             locationSticker({ latitude: -6.2088, longitude: 106.8456, area: { x: 0.2, y: 0.3, width: 0.4, height: 0.2 } }),
-            channelSticker({ jid: '120363000000000000@newsletter', name: 'Elaina' }),
+            channelSticker({ jid: '120363000000000000@newsletter', name: 'Albedo' }),
             musicSticker({ songId: '123', title: 'Lagu' }),
             stickerMessageSticker({ sticker: { url: 'https://mmg.whatsapp.net/sticker.webp', mimetype: 'image/webp' } })
         ]);
@@ -134,7 +134,7 @@ test('status-stickers', async () => {
         assert.equal(read[0].location.degreesLatitude, -6.2088);
         assert.ok(Math.abs(read[0].area.width - 0.4) < 1e-9);
         assert.ok(Math.abs(read[0].area.height - 0.2) < 1e-9);
-        assert.equal(read[1].channel.newsletterName, 'Elaina');
+        assert.equal(read[1].channel.newsletterName, 'Albedo');
         assert.equal(read[2].music.title, 'Lagu');
         assert.equal(read[3].sticker.url, 'https://mmg.whatsapp.net/sticker.webp');
 
@@ -734,7 +734,7 @@ test('status-audience', async () => {
  */
 test('video status fills dimensions and seconds from the file', async () => {
     const { generateWAMessageContent } = await import('../src/messages/build.js');
-    const tools = mkdtempSync(join(tmpdir(), 'elaina-video-probe-'));
+    const tools = mkdtempSync(join(tmpdir(), 'albedo-video-probe-'));
     const shim = (name, body) => writeFileSync(join(tools, name), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
 
     shim('ffmpeg', "printf '\\377\\330\\377\\331'");

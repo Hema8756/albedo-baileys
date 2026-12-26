@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateWAMessageContent, shouldIncludeBizBinaryNode } from '../src/messages/build.js';
@@ -597,20 +597,20 @@ test('interactive aiFlow cta_copy diekstrak untuk AiRich COPY_LINK', () => {
     assert.deepEqual(extractCtaCopyAiRich({
         interactive: {
             body: 'Gunakan kode berikut',
-            footer: 'Elaina Baileys',
+            footer: 'Albedo Baileys',
             aiFlow: { buttons: [{ name: 'cta_copy', display_text: 'Salin kode', copy_code: 'SAVE10' }] }
         }
-    }), { body: 'Gunakan kode berikut', footer: 'Elaina Baileys', displayText: 'Salin kode', copyCode: 'SAVE10' });
+    }), { body: 'Gunakan kode berikut', footer: 'Albedo Baileys', displayText: 'Salin kode', copyCode: 'SAVE10' });
 });
 
 test('interactive nativeFlow cta_copy tetap diekstrak sebagai fallback', () => {
     assert.deepEqual(extractCtaCopyAiRich({
         interactive: {
             body: 'Gunakan kode berikut',
-            footer: { text: 'Elaina Baileys' },
+            footer: { text: 'Albedo Baileys' },
             nativeFlow: { buttons: [{ name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: 'Salin kode', copy_code: 'SAVE10' }) }] }
         }
-    }), { body: 'Gunakan kode berikut', footer: 'Elaina Baileys', displayText: 'Salin kode', copyCode: 'SAVE10' });
+    }), { body: 'Gunakan kode berikut', footer: 'Albedo Baileys', displayText: 'Salin kode', copyCode: 'SAVE10' });
     assert.equal(extractCtaCopyAiRich({
         interactive: { body: 'x', aiFlow: { buttons: [{ name: 'cta_copy', display_text: 'Salin' }] } }
     }), null);
