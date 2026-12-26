@@ -20,6 +20,7 @@ export * from './MessageBuilder/extras.js';
 export * from './MessageBuilder/metaai.js';
 export * from './MessageBuilder/bot-signature.js';
 export * from './features/albedo-extras.js';
+export * from './features/official-sync.js';
 
 const builderMembers = [
     ...Object.entries(messageBuilderExtras),

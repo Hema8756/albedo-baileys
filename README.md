@@ -43,6 +43,21 @@
 | **Performance** | LRU cache, async memoization, and concurrency limiting built in. |
 | **Modern runtime** | ESM-first, with TypeScript types included. Requires Node.js 20 or later. |
 
+### What's new in 1.7.0
+
+- **Official Baileys sync** — compared against official WhiskeySockets/Baileys 7.3.1 and added the missing compatible helpers: `normalizePhoneNumber` / `phoneToJid`, `createReconnectPolicy` (smart backoff, no retry after logout), `createMessageDedupe`, `createScheduledSender` (schedule, cancel, and list messages), `extractMessageText`, and `isStatusJid`.
+- **Security policy** — `SECURITY.md` now documents supported versions and private vulnerability reporting.
+- Existing bots keep working unchanged; the official Rust/WASM core was not copied. Upstream credit is preserved in `NOTICE.md`.
+
+```js
+import { createReconnectPolicy, createScheduledSender, phoneToJid } from 'albedo-baileys'
+
+const policy = createReconnectPolicy()
+if (policy.shouldRetry(statusCode, attempt)) await sleep(policy.nextDelay(attempt))
+const scheduler = createScheduledSender(sock)
+await scheduler.schedule(phoneToJid('01001234567', { defaultCountryCode: '20' }), { text: 'أهلًا' }, Date.now() + 3600000)
+```
+
 ### What's new in 1.6.0
 
 - **Call support** — `createCallManager(sock, { autoReject, onIncoming, voip })` tracks incoming calls, can auto-reject them, sends voice/video call links, and streams audio into a call through an injected VoIP adapter (see the `albedo-baileys/voip` entry).
@@ -119,6 +134,12 @@ albedo-baileys is an unofficial library. It is not affiliated with, authorized, 
 | **قوالب وحماية** | قوالب عربي/إنجليزي جاهزة وإرسال بتأخير ذكي ضد نمط السبام. |
 | **أداء** | كاش LRU ومنع تكرار الشغل وتحديد التزامن مدمجين. |
 | **بيئة حديثة** | ESM أولًا مع أنواع TypeScript مدمجة، وتتطلب Node.js 20 أو أحدث. |
+
+### جديد إصدار 1.7.0
+
+- **مزامنة مع Baileys الرسمية** — قارنّا المكتبة بالرسمية WhiskeySockets/Baileys 7.3.1 وضفنا الناقص المتوافق: تطبيع أرقام الهاتف وتحويلها لـJID، سياسة إعادة اتصال ذكية بتأخير متزايد ومن غير إعادة بعد تسجيل الخروج، منع تكرار الرسائل، جدولة إرسال الرسائل وإلغاؤها وعرضها، واستخراج نص الرسالة.
+- **سياسة أمان** — ملف `SECURITY.md` بيشرح الإصدارات المدعومة والإبلاغ الخاص عن الثغرات.
+- البوتات الحالية شغالة زي ما هي من غير تغيير؛ كور Rust/WASM الرسمي ما اتنسخش، وحقوق المصدر محفوظة في `NOTICE.md`.
 
 ### جديد إصدار 1.6.0
 

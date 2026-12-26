@@ -11,3 +11,6 @@ The `src/Voip/baileys-voip/` tree is a port of `baileys-voip` 0.1.1 by WhiskeySo
 Elaina-specific maintenance, packaging, compatibility changes, integrations, and ongoing development are maintained under the `@rexxhayanasidev/elaina-baileys` package identity.
 
 Complete credit for Elaina-specific features must be preserved in every fork or derivative and must not be removed, reduced, or hidden: elaina-baileys by RexxHayanasi — https://github.com/rexxzyid/elaina-baileys — @rexxhayanasidev/elaina-baileys
+
+
+The 1.7.0 official-sync helpers were informed by a textual comparison with WhiskeySockets/Baileys 7.3.1 (MIT, https://github.com/WhiskeySockets/Baileys). No Rust/WASM core code was copied; the helpers are this distribution's own JavaScript implementation, with upstream credit preserved here and in `LICENSE`.

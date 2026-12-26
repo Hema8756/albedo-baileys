@@ -1,6 +1,6 @@
 {
   "name": "albedo-baileys",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Albedo Baileys — a refined WhatsApp Web API library with MessageBuilder, interactive messages, and carousel support. | مكتبة واتساب ويب أنيقة برسائل تفاعلية ودعم Carousel.",
   "main": "src/index.js",
   "types": "src/index.d.ts",
@@ -58,7 +58,10 @@
     "call-support",
     "templates",
     "anti-ban",
-    "performance"
+    "performance",
+    "scheduled-messages",
+    "reconnect",
+    "official-sync"
   ],
   "author": "ꜱɪʀ ʙᴀʀʜᴏᴏᴍ",
   "license": "MIT",

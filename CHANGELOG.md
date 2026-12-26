@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.7.0
+
+- **Official Baileys sync** — compared textually against the official
+  WhiskeySockets/Baileys 7.3.1 monorepo and ported the missing compatible
+  helpers: `normalizePhoneNumber` / `phoneToJid`, `createReconnectPolicy`
+  (exponential backoff, no retry after logout/replaced/bad-session),
+  `createMessageDedupe`, `createScheduledSender` (schedule/cancel/list),
+  `extractMessageText`, and `isStatusJid`. The official Rust/WASM core and
+  TypeScript monorepo architecture were not copied, so existing bots keep
+  working unchanged. Upstream credit: WhiskeySockets/Baileys (MIT), see
+  `NOTICE.md`.
+- **Security policy** — added `SECURITY.md` with supported-version and
+  private reporting guidance.
+- Tests for the new helpers in `test/official-sync.test.js`.
+
 ## 1.6.0
 
 - **Call support** — `createCallManager` / `attachCallSupport`: incoming-call

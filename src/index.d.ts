@@ -12,6 +12,7 @@ export * from "./MessageBuilder/extras.js";
 export * from "./MessageBuilder/metaai.js";
 export * from "./MessageBuilder/bot-signature.js";
 export * from "./features/albedo-extras.js";
+export * from "./features/official-sync.js";
 import baseMakeWASocket from './Socket/index.js';
 import type { NewsletterStatusFetchOptions, NewsletterStatusList, NewsletterStatusSendOptions, NewsletterStatusSendResult, NewsletterStatusStanzaResult, NewsletterStatusUpdatesFetchOptions } from './newsletter/status.js';
 type BaseWASocket = ReturnType<typeof baseMakeWASocket>;
