@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.10.0
+
+- **Official docs and examples, adapted** — guides adapted from the official
+  WhiskeySockets/Baileys documentation (MIT) in `docs/official/`: connection
+  and pairing, messages and media, groups and newsletters, calls and VoIP,
+  troubleshooting, and migration notes, rewritten for the albedo-baileys API.
+- **Runnable examples** in `examples/`, adapted from the official examples:
+  basic command bot, pairing-code login, template menu, group tools,
+  scheduled anti-ban sending, and call manager.
+- `package.json` now ships `examples/` and `docs/official/` in the tarball.
+  Upstream credit: WhiskeySockets/Baileys (MIT), see `NOTICE.md`.
+
 ## 1.9.0
 
 - **Official Baileys core** — added the Rust/WebAssembly core from official

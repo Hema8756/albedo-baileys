@@ -44,6 +44,12 @@
 | **Official core** | Rust/WebAssembly `baileys-core` 0.6.1, lazy-loaded via `albedo-baileys/core`. |
 | **Modern runtime** | ESM-first, with TypeScript types included. Requires Node.js 20 or later. |
 
+### What's new in 1.10.0
+
+- **Official docs and examples, adapted** — guides adapted from the official WhiskeySockets/Baileys documentation now live in `docs/official/` (connection and pairing, messages and media, groups and newsletters, calls and VoIP, troubleshooting, and migration notes), rewritten for the `albedo-baileys` API and its extra helpers.
+- **Runnable examples** — `examples/` ships complete programs adapted from the official examples: a basic command bot, pairing-code login, a template menu, group tools, scheduled anti-ban sending, and a call manager. Run any of them with `node examples/<name>.js`.
+- Upstream credit is preserved in `NOTICE.md`; existing bots keep working unchanged.
+
 ### What's new in 1.9.0
 
 - **Official Baileys core** — the Rust/WebAssembly core from official WhiskeySockets/Baileys (`packages/core`, published as `baileys-core` 0.6.1) is now a dependency of albedo-baileys and adapted behind a small, lazy-loading layer, so existing bots keep their current protocol path unchanged until they opt in. It covers the binary protocol, Noise session, Signal/libsignal, app-state sync, message-secret crypto, audio waveform/duration, image thumbnails/conversion, and sticker metadata, with SIMD and non-SIMD WASM variants selected at runtime.
@@ -154,6 +160,12 @@ albedo-baileys is an unofficial library. It is not affiliated with, authorized, 
 | **أداء** | كاش LRU ومنع تكرار الشغل وتحديد التزامن مدمجين. |
 | **الكور الرسمي** | `baileys-core` 0.6.1 بـRust/WebAssembly، بيتحمّل عند الحاجة من `albedo-baileys/core`. |
 | **بيئة حديثة** | ESM أولًا مع أنواع TypeScript مدمجة، وتتطلب Node.js 20 أو أحدث. |
+
+### جديد إصدار 1.10.0
+
+- **توثيق وأمثلة رسمية مكيّفة** — أدلة مأخوذة من توثيق Baileys الرسمية ومكتوبة على API مكتبة albedo-baileys في `docs/official/`: الاتصال والربط، الرسائل والوسائط، المجموعات والقنوات، المكالمات، حل المشاكل، وملاحظات الترحيل.
+- **أمثلة جاهزة للتشغيل** — مجلد `examples/` فيه برامج كاملة: بوت أوامر، ربط بكود، قائمة قوالب، أدوات مجموعات، إرسال مجدول بحماية من الحظر، ومدير مكالمات.
+- حقوق المصدر محفوظة في `NOTICE.md`، والبوتات الحالية تفضل شغالة من غير تغيير.
 
 ### جديد إصدار 1.9.0
 

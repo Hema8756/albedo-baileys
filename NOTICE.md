@@ -20,3 +20,8 @@ Rust/WebAssembly core published from WhiskeySockets/Baileys `packages/core`
 (MIT, https://github.com/WhiskeySockets/Baileys), adapted behind
 `src/features/official-core.js`. The core package and its bundled WASM carry
 their upstream MIT terms and third-party crate licenses.
+
+Since 1.10.0 the guides in `docs/official/` and the programs in
+`examples/` are adapted from the official WhiskeySockets/Baileys
+documentation and examples (MIT, https://github.com/WhiskeySockets/Baileys),
+rewritten for the albedo-baileys API.
