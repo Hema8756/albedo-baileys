@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.10.0
+## 1.10.1
 
 - **Official docs and examples, adapted** — guides adapted from the official
   WhiskeySockets/Baileys documentation (MIT) in `docs/official/`: connection
