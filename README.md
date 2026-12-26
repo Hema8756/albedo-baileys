@@ -38,7 +38,25 @@
 | **Carousel** | Multi-card messages with images, text, and actions. |
 | **Sticker packs** | Send complete sticker packs as a single message. |
 | **Flexible sessions** | Persistent auth state with QR or pairing-code sign-in. |
+| **Call support** | Incoming-call handling, auto-reject, call links, and VoIP audio streaming. |
+| **Templates & anti-ban** | Ready Arabic/English templates and human-like send pacing. |
+| **Performance** | LRU cache, async memoization, and concurrency limiting built in. |
 | **Modern runtime** | ESM-first, with TypeScript types included. Requires Node.js 20 or later. |
+
+### What's new in 1.6.0
+
+- **Call support** — `createCallManager(sock, { autoReject, onIncoming, voip })` tracks incoming calls, can auto-reject them, sends voice/video call links, and streams audio into a call through an injected VoIP adapter (see the `albedo-baileys/voip` entry).
+- **Ready templates** — `templates.message('welcomeAr', { name, place })` and `createTemplateStore()` give built-in Arabic/English welcome, goodbye, help, and order messages, `{{variable}}` rendering, and numbered menu builders.
+- **Anti-ban pacing** — `createAntiBan({ maxPerMinute, typing })` queues sends with human-like jittered delays, a per-minute cap, and per-chat cooldowns, reducing spam-like patterns. It is not a guarantee against WhatsApp enforcement.
+- **Performance helpers** — `LRUCache` / `createCache`, `memoizeAsync`, `createLimiter`, `debounce`, and `throttle` keep hot data cached, dedupe repeated async work, and bound concurrency to protect RAM and CPU.
+
+```js
+import { createCallManager, createAntiBan, templates } from 'albedo-baileys'
+
+const calls = createCallManager(sock, { autoReject: true })
+const safeSend = createAntiBan({ maxPerMinute: 20, typing: true }).wrapSend(sock)
+await safeSend(jid, templates.message('welcomeAr', { name: 'Barhoum', place: 'Albedo' }))
+```
 
 ### Installation
 
@@ -97,7 +115,17 @@ albedo-baileys is an unofficial library. It is not affiliated with, authorized, 
 | **Carousel** | رسائل متعددة البطاقات بالصور والنصوص والإجراءات. |
 | **حزم الملصقات** | إرسال حزمة ملصقات كاملة في رسالة واحدة. |
 | **جلسات مرنة** | حفظ حالة الاتصال مع تسجيل الدخول برمز QR أو كود الربط. |
+| **دعم المكالمات** | متابعة المكالمات الواردة والرفض التلقائي وروابط المكالمات وتشغيل الصوت. |
+| **قوالب وحماية** | قوالب عربي/إنجليزي جاهزة وإرسال بتأخير ذكي ضد نمط السبام. |
+| **أداء** | كاش LRU ومنع تكرار الشغل وتحديد التزامن مدمجين. |
 | **بيئة حديثة** | ESM أولًا مع أنواع TypeScript مدمجة، وتتطلب Node.js 20 أو أحدث. |
+
+### جديد إصدار 1.6.0
+
+- **دعم المكالمات** — `createCallManager` بيتابع المكالمات الواردة، يقدر يرفضها تلقائيًا، يبعت روابط مكالمة صوت/فيديو، ويشغّل صوت جوه المكالمة عن طريق محوّل VoIP (مدخل `albedo-baileys/voip`).
+- **قوالب جاهزة** — رسائل ترحيب ووداع ومساعدة وطلبات بالعربي والإنجليزي، مع متغيرات `{{name}}` وبناء قوائم مرقمة، عن طريق `templates` و`createTemplateStore`.
+- **حماية من الحظر** — `createAntiBan` بيبعت بتأخير ذكي شبه البشري وحد أقصى في الدقيقة وتهدئة لكل محادثة، فيقلل نمط الإرسال المزعج. دي حماية مساعدة ومش ضمان ضد حظر واتساب.
+- **أداء أسرع** — كاش LRU، و`memoizeAsync` لمنع تكرار الشغل، و`createLimiter` لتحديد التزامن وحماية الرام والمعالج.
 
 ### التثبيت
 
