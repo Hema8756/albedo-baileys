@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { encodeNode } from '@rexxhayanasidev/wangcap-id-bridge';
 import * as constants from './constants.js';
 import { jidDecode } from './jid-utils.js';

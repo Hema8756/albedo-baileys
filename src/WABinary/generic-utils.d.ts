@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import type { NativeFlowNodeOptions } from '../messages/interactive.js';
 export function binaryNodeToString(node: any, i?: number): any;
 export function getBinaryNodeChildren(node: any, childTag: any): any;

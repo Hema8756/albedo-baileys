@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 export { assertMeId } from '../../../auth/utils.js';
 export { DEF_TAG_PREFIX } from '../../../Defaults/index.js';
 export { encodeSignedDeviceIdentity } from '../../../protocol/validate-connection.js';

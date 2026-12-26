@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { TTLCache } from '../internal/ttl-cache.js';
 import { Boom } from '@hapi/boom';
 import { randomBytes } from 'crypto';
@@ -109,7 +109,7 @@ export const makeMessagesRecvSocket = (config) => {
             return true;
         }
         if (attrs.type === 'view_once') {
-            return !(config.viewOnce?.placeholderResend || process.env.ELAINA_VIEW_ONCE_PDO === '1');
+            return !(config.viewOnce?.placeholderResend || process.env.ALBEDO_VIEW_ONCE_PDO === '1');
         }
         return !!attrs.type && EXCLUDED_PLACEHOLDER_UNAVAILABLE_TYPES.has(attrs.type);
     };
@@ -1516,7 +1516,7 @@ export const makeMessagesRecvSocket = (config) => {
                             acked = true;
                             await sendMessageAck(node);
                         }
-                        else if (unavailableType === 'view_once' && !config.viewOnce?.placeholderResend && process.env.ELAINA_VIEW_ONCE_PDO !== '1') {
+                        else if (unavailableType === 'view_once' && !config.viewOnce?.placeholderResend && process.env.ALBEDO_VIEW_ONCE_PDO !== '1') {
                             logger.debug({ msgId: msg.key.id, unavailableType }, 'acking view-once placeholder without requesting a resend');
                             acked = true;
                             await sendMessageAck(node);

@@ -1,14 +1,14 @@
 # baileys-voip
 
-This tree is `baileys-voip` 0.1.1 ported into `@rexxhayanasi/elaina-baileys`. Import it from the `voip` subpath and install `node-datachannel` for media:
+This tree is `baileys-voip` 0.1.1 ported into `albedo-baileys`. Import it from the `voip` subpath and install `node-datachannel` for media:
 
 ```sh
-npm i @rexxhayanasi/elaina-baileys node-datachannel
+npm i albedo-baileys node-datachannel
 ```
 
 ```ts
-import makeWASocket from '@rexxhayanasi/elaina-baileys'
-import { createCallManager, createAudioPlayer } from '@rexxhayanasi/elaina-baileys/voip'
+import makeWASocket from 'albedo-baileys'
+import { createCallManager, createAudioPlayer } from 'albedo-baileys/voip'
 ```
 
 The rest of this document is upstream's README and keeps its original package names in examples.

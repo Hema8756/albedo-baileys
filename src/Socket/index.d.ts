@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import type { UserFacingSocketConfig, AccountFailureInfo, AccountStatus, AccountTemporaryBan, NewChatMessageCapResult, ReachoutTimelockState } from '../Types/index.js';
 export default makeWASocket;
 declare function makeWASocket(config: UserFacingSocketConfig): {
@@ -283,6 +283,7 @@ declare function makeWASocket(config: UserFacingSocketConfig): {
     setThemGroup: (jid: string, content: import("../chat/theme.js").ChatThemeContent, options?: any) => Promise<import("../index.js").proto.WebMessageInfo | import("../chat/theme.js").ChatThemeCatalog>;
     setTgemGroup: (jid: string, content: import("../chat/theme.js").ChatThemeContent, options?: any) => Promise<import("../index.js").proto.WebMessageInfo | import("../chat/theme.js").ChatThemeCatalog>;
     sendMessage: (jid: any, content: any, options?: {}) => Promise<import("../index.js").proto.WebMessageInfo | undefined>;
+    helperAlbedo: (jid: string, prompt: string, options?: { quoted?: any; message?: any; payload?: any; includePayload?: boolean; context?: string; send?: boolean; baileysVersion?: string; replyAs?: 'text' | 'document'; replyContent?: any; fileName?: string; caption?: string }) => Promise<{ answer: string; refused: boolean; sent: any; payload: any }>;
     helperElaina: (jid: string, prompt: string, options?: { quoted?: any; message?: any; payload?: any; includePayload?: boolean; context?: string; send?: boolean; baileysVersion?: string; replyAs?: 'text' | 'document'; replyContent?: any; fileName?: string; caption?: string }) => Promise<{ answer: string; refused: boolean; sent: any; payload: any }>;
     executeWMexQuery: (variables: any, queryId: any, dataPath: any) => Promise<any>;
     newsletterCreate: (name: any, description: any) => Promise<{
