@@ -14,3 +14,9 @@ Complete credit for Elaina-specific features must be preserved in every fork or 
 
 
 The 1.7.0 official-sync helpers were informed by a textual comparison with WhiskeySockets/Baileys 7.3.1 (MIT, https://github.com/WhiskeySockets/Baileys). No Rust/WASM core code was copied; the helpers are this distribution's own JavaScript implementation, with upstream credit preserved here and in `LICENSE`.
+
+Since 1.9.0 albedo-baileys depends on `baileys-core` ^0.6.1, the
+Rust/WebAssembly core published from WhiskeySockets/Baileys `packages/core`
+(MIT, https://github.com/WhiskeySockets/Baileys), adapted behind
+`src/features/official-core.js`. The core package and its bundled WASM carry
+their upstream MIT terms and third-party crate licenses.

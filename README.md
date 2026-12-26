@@ -41,7 +41,21 @@
 | **Call support** | Incoming-call handling, auto-reject, call links, and VoIP audio streaming. |
 | **Templates & anti-ban** | Ready Arabic/English templates and human-like send pacing. |
 | **Performance** | LRU cache, async memoization, and concurrency limiting built in. |
+| **Official core** | Rust/WebAssembly `baileys-core` 0.6.1, lazy-loaded via `albedo-baileys/core`. |
 | **Modern runtime** | ESM-first, with TypeScript types included. Requires Node.js 20 or later. |
+
+### What's new in 1.9.0
+
+- **Official Baileys core** — the Rust/WebAssembly core from official WhiskeySockets/Baileys (`packages/core`, published as `baileys-core` 0.6.1) is now a dependency of albedo-baileys and adapted behind a small, lazy-loading layer, so existing bots keep their current protocol path unchanged until they opt in. It covers the binary protocol, Noise session, Signal/libsignal, app-state sync, message-secret crypto, audio waveform/duration, image thumbnails/conversion, and sticker metadata, with SIMD and non-SIMD WASM variants selected at runtime.
+- Load it with `loadOfficialCore()`, inspect it with `getOfficialCoreStatus()` / `createOfficialCoreAdapter(core)`, or attach it to a socket with `attachOfficialCore(sock)` (available as `sock.officialCore`). The same entry is exposed as `albedo-baileys/core`. Upstream credit is preserved in `NOTICE.md`.
+
+```js
+import { attachOfficialCore, loadOfficialCore } from 'albedo-baileys/core'
+
+const core = await loadOfficialCore()
+const adapter = await attachOfficialCore(sock, { core })
+console.log(adapter.status())
+```
 
 ### What's new in 1.8.0
 
@@ -138,7 +152,13 @@ albedo-baileys is an unofficial library. It is not affiliated with, authorized, 
 | **دعم المكالمات** | متابعة المكالمات الواردة والرفض التلقائي وروابط المكالمات وتشغيل الصوت. |
 | **قوالب وحماية** | قوالب عربي/إنجليزي جاهزة وإرسال بتأخير ذكي ضد نمط السبام. |
 | **أداء** | كاش LRU ومنع تكرار الشغل وتحديد التزامن مدمجين. |
+| **الكور الرسمي** | `baileys-core` 0.6.1 بـRust/WebAssembly، بيتحمّل عند الحاجة من `albedo-baileys/core`. |
 | **بيئة حديثة** | ESM أولًا مع أنواع TypeScript مدمجة، وتتطلب Node.js 20 أو أحدث. |
+
+### جديد إصدار 1.9.0
+
+- **الكور الرسمي** — كور Rust/WebAssembly من مكتبة Baileys الرسمية (`packages/core`، المنشور باسم `baileys-core` إصدار 0.6.1) بقى جزء من albedo-baileys ومتكيّف بطبقة تحميل كسولة صغيرة، فالبوتات الحالية تفضل على مسارها الحالي من غير تغيير لحد ما تختار تستخدمه. بيغطي البروتوكول الثنائي وجلسة Noise وSignal/libsignal ومزامنة حالة التطبيق وتشفير سر الرسالة وموجة الصوت ومدته ومصغرات الصور وتحويلها وبيانات الملصقات، مع نسخ WASM بـSIMD ومن غيرها بتتختار وقت التشغيل.
+- حمّله بـ`loadOfficialCore()`، وافحصه بـ`getOfficialCoreStatus()` أو `createOfficialCoreAdapter(core)`، أو اربطه بالسوكت بـ`attachOfficialCore(sock)` وهيبقى متاح كـ`sock.officialCore`. نفس المدخل متاح كـ`albedo-baileys/core`، وحقوق المصدر محفوظة في `NOTICE.md`.
 
 ### جديد إصدار 1.8.0
 

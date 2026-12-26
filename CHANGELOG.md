@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.0
+
+- **Official Baileys core** — added the Rust/WebAssembly core from official
+  WhiskeySockets/Baileys `packages/core` as the `baileys-core` ^0.6.1
+  dependency, adapted behind a lazy-loading layer in
+  `src/features/official-core.js` and exposed as `albedo-baileys/core`:
+  `loadOfficialCore`, `getOfficialCoreStatus`, `createOfficialCoreAdapter`,
+  and `attachOfficialCore` (sets `sock.officialCore`). Covers binary
+  protocol, Noise, Signal/libsignal, app-state sync, message-secret crypto,
+  audio waveform/duration, image thumbnails/conversion, and sticker
+  metadata. Existing bots keep their current protocol path until they opt
+  in. Upstream credit: WhiskeySockets/Baileys (MIT), see `NOTICE.md`.
+- Tests in `test/official-core.test.js`.
+
 ## 1.8.0
 
 - **Official Baileys sync, second wave** — remaining compatible surface from
