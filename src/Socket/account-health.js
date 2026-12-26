@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { NewChatMessageCappingStatusType, ReachoutTimelockEnforcementType } from '../Types/State.js';
 
 export const ACCOUNT_FAILURE_REASON = Object.freeze({

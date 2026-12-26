@@ -9,7 +9,7 @@
  * and scalable architecture for modern bot development.
  *
  * Runtime:
- * - Baileys: @rexxhayanasi/elaina-baileys
+ * - Baileys: albedo-baileys
  *
  * Created by Nixel
  * Contributors: ~ Ahmad tumbuh kembang

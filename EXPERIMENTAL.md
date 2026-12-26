@@ -320,7 +320,7 @@ errors, self-describing payloads, and `.argo` wire-type stores.
 
 ```js
 import { readFileSync } from 'node:fs'
-import { ArgoWire, loadArgoWireTypeStore, registerArgoSchema } from '@rexxhayanasidev/elaina-baileys'
+import { ArgoWire, loadArgoWireTypeStore, registerArgoSchema } from 'albedo-baileys'
 
 loadArgoWireTypeStore(
   readFileSync('./whatsapp-android-mex_argo_wire_types.argo'),

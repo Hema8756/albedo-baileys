@@ -13,7 +13,7 @@ node -v
 ## Pemasangan
 
 ```bash
-npm install @rexxhayanasi/elaina-baileys
+npm install github:Hema8756/albedo-baileys
 ```
 
 Paket ini ESM-first, jadi `package.json` kamu butuh `"type": "module"`:
@@ -22,7 +22,7 @@ Paket ini ESM-first, jadi `package.json` kamu butuh `"type": "module"`:
 {
   "type": "module",
   "dependencies": {
-    "@rexxhayanasi/elaina-baileys": "latest"
+    "albedo-baileys": "latest"
   }
 }
 ```
@@ -30,7 +30,7 @@ Paket ini ESM-first, jadi `package.json` kamu butuh `"type": "module"`:
 ## Import
 
 ```js
-import makeWASocket from '@rexxhayanasi/elaina-baileys'
+import makeWASocket from 'albedo-baileys'
 ```
 
 Sisanya datang dari entry point yang sama:
@@ -45,7 +45,7 @@ import makeWASocket, {
   AIRich,
   MessageBuilder,
   MB
-} from '@rexxhayanasi/elaina-baileys'
+} from 'albedo-baileys'
 ```
 
 > [!NOTE]
@@ -59,7 +59,7 @@ Bagian pentingnya bukan socket-nya — tapi menyambung ulang saat WhatsApp memut
 import makeWASocket, {
   useMultiFileAuthState,
   DisconnectReason
-} from '@rexxhayanasi/elaina-baileys'
+} from 'albedo-baileys'
 import pino from 'pino'
 
 async function startSock() {
@@ -121,7 +121,7 @@ Pakai format internasional tanpa `+`, spasi, atau simbol.
 ```js
 const code = await sock.requestPairingCode(
   '6281234567890',
-  'ELAINA01'
+  'ALBEDO01'
 )
 
 console.log(code)

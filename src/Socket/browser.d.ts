@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 export type BrowserTuple = [os: string, browser: string, version: string];
 export namespace Browsers {
     function ubuntu(browser: string, version?: string): BrowserTuple;

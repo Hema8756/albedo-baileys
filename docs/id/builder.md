@@ -12,7 +12,7 @@ import {
   MessageBuilder,
   MB,
   MESSAGE_BUILDER_VERSION
-} from '@rexxhayanasi/elaina-baileys'
+} from 'albedo-baileys'
 ```
 
 Kelas-kelasnya juga bisa diakses lewat namespace `MessageBuilder` atau alias pendeknya `MB`:
@@ -29,15 +29,15 @@ Semua builder menerima socket di constructor dan diakhiri `.send(jid)`. Pakai `.
 `Button` membangun pesan interaktif native-flow — tipe tombol yang modern.
 
 ```js
-import { Button } from '@rexxhayanasi/elaina-baileys'
+import { Button } from 'albedo-baileys'
 
 const message = new Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('Albedo Menu')
   .setBody('Pilih salah satu di bawah.')
-  .setFooter('@rexxhayanasi/elaina-baileys')
+  .setFooter('albedo-baileys')
   .addReply('Ping', 'ping')
   .addUrl('Buka Website', 'https://example.com')
-  .addCopy('Salin Kode', 'ELAINA2026')
+  .addCopy('Salin Kode', 'ALBEDO2026')
 
 await message.send(jid)
 ```
@@ -48,10 +48,10 @@ await message.send(jid)
 
 ```js
 const message = new Button(sock)
-  .setImage('https://example.com/elaina.jpg')
-  .setTitle('Elaina')
+  .setImage('https://example.com/albedo.jpg')
+  .setTitle('Albedo')
   .setBody('Pesan interaktif dengan header gambar.')
-  .setFooter('Powered by Elaina Baileys')
+  .setFooter('Powered by Albedo Baileys')
   .addReply('Menu', 'menu')
   .addUrl('Website', 'https://example.com')
 
@@ -98,9 +98,9 @@ List pilihan tunggal adalah `Button` dengan `addSelection`, lalu section dan row
 
 ```js
 const list = new Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('Albedo Menu')
   .setBody('Pilih satu menu.')
-  .setFooter('Elaina Baileys')
+  .setFooter('Albedo Baileys')
   .addSelection('Buka Menu')
   .makeSection('Menu Utama')
   .makeRow('', 'Profil', 'Buka menu profil', 'profile')
@@ -120,14 +120,14 @@ Row menempel ke section yang dideklarasikan di atasnya, jadi panggil `makeSectio
 `ButtonV2` adalah builder tombol klasik yang lebih sederhana. Jenis tombolnya lebih sedikit, pengaturannya lebih ringkas.
 
 ```js
-import { ButtonV2 } from '@rexxhayanasi/elaina-baileys'
+import { ButtonV2 } from 'albedo-baileys'
 
 const message = new ButtonV2(sock)
-  .setTitle('Elaina')
+  .setTitle('Albedo')
   .setSubtitle('WhatsApp Bot')
   .setBody('Pilih tindakan.')
-  .setFooter('Elaina Baileys')
-  .setThumbnail('https://example.com/elaina.jpg')
+  .setFooter('Albedo Baileys')
+  .setThumbnail('https://example.com/albedo.jpg')
   .addButton('Menu', 'menu')
   .addButton('Ping', 'ping')
 
@@ -139,7 +139,7 @@ await message.send(jid)
 Carousel adalah beberapa kartu yang bisa digeser. Bangun tiap kartu dengan `Button.toCard()`, lalu serahkan ke `Carousel`.
 
 ```js
-import { Button, Carousel } from '@rexxhayanasi/elaina-baileys'
+import { Button, Carousel } from 'albedo-baileys'
 
 const card1 = await new Button(sock)
   .setImage('https://example.com/card1.jpg')
@@ -155,7 +155,7 @@ const card2 = await new Button(sock)
 
 const carousel = new Carousel(sock)
   .setBody('Pilih salah satu kartu di bawah.')
-  .setFooter('Elaina Carousel')
+  .setFooter('Albedo Carousel')
   .addCard([card1, card2])
 
 await carousel.send(jid)
@@ -171,13 +171,13 @@ await carousel.send(jid)
 `AIRich` membangun respons kaya dengan blok konten campuran — teks, kode, tabel — dalam satu pesan.
 
 ```js
-import { AIRich } from '@rexxhayanasi/elaina-baileys'
+import { AIRich } from 'albedo-baileys'
 
 const rich = new AIRich(sock)
-  .setTitle('Elaina AI')
+  .setTitle('Albedo AI')
   .setFooter('Dibuat dengan AIRich')
   .addText('Halo! Ini respons kaya.')
-  .addCode('javascript', `console.log('Hello Elaina')`)
+  .addCode('javascript', `console.log('Hello Albedo')`)
 
 await rich.send(jid)
 ```
@@ -194,7 +194,7 @@ import {
   a2uiChoicePicker,
   a2uiInputFields,
   sendA2UIForm
-} from '@rexxhayanasi/elaina-baileys'
+} from 'albedo-baileys'
 
 const steps = [
   a2uiForm('form', ['satisfaction', 'improve', 'step_feedback']),

@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { getRawMediaUploadData } from '../public-api.js';
 import { parseCatalogGraphQL, parseCollectionsGraphQL, parseOrderDetailsNode, parseProductNode, toProductNode, uploadingNecessaryImagesOfProduct } from '../business/index.js';
 import { QueryIds, XWAPaths } from '../Types/Mex.js';

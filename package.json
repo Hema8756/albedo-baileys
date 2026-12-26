@@ -1,7 +1,7 @@
 {
-  "name": "@rexxhayanasidev/elaina-baileys",
-  "version": "1.5.1",
-  "description": "Elaina Baileys — an independently maintained Baileys distribution with integrated MessageBuilder, interactive messages, carousel/native-flow helpers, and Elaina-specific compatibility work.",
+  "name": "albedo-baileys",
+  "version": "1.5.2",
+  "description": "Albedo Baileys — an independently maintained Baileys distribution with integrated MessageBuilder, interactive messages, carousel/native-flow helpers, and Albedo-specific compatibility work.",
   "main": "src/index.js",
   "types": "src/index.d.ts",
   "type": "module",
@@ -56,7 +56,7 @@
     "whatsapp-bot",
     "whatsapp-web"
   ],
-  "author": "RexxHayanasi",
+  "author": "ꜱɪʀ ʙᴀʀʜᴏᴏᴍ",
   "license": "MIT",
   "dependencies": {
     "@adiwajshing/keyed-db": "^0.2.4",
@@ -162,9 +162,12 @@
   "devDependencies": {
     "dependency-cruiser": "^18.9.0"
   },
-  "homepage": "https://github.com/rexxzyid/elaina-baileys",
+  "homepage": "https://github.com/Hema8756/albedo-baileys",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rexxzyid/elaina-baileys.git"
+    "url": "git+https://github.com/Hema8756/albedo-baileys.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Hema8756/albedo-baileys/issues"
   }
 }

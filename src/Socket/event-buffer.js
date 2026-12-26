@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import EventEmitter from 'events';
 import { WAMessageStatus } from '../Types/index.js';
 import { toNumber, trimUndefined } from '../internal/generics.js';

@@ -67,7 +67,7 @@ console.log('participantAlt:', key.participantAlt)
 Normalkan dengan helper bawaan, bukan dengan potong-potong string:
 
 ```js
-import { jidDecode, jidEncode, jidNormalizedUser } from '@rexxhayanasi/elaina-baileys'
+import { jidDecode, jidEncode, jidNormalizedUser } from 'albedo-baileys'
 
 const normalized = jidNormalizedUser(jid)
 const decoded = jidDecode(jid)
@@ -82,7 +82,7 @@ const decoded = jidDecode(jid)
 
 ```js
 await sock.sendMessage(jid, {
-  text: 'Halo dari Elaina 💜'
+  text: 'Halo dari Albedo 💜'
 })
 ```
 
@@ -91,7 +91,7 @@ await sock.sendMessage(jid, {
 ```js
 await sock.sendMessage(jid, {
   image: { url: 'https://example.com/image.jpg' },
-  caption: 'Elaina Image'
+  caption: 'Albedo Image'
 })
 ```
 
@@ -102,7 +102,7 @@ Media menerima `{ url }` untuk file remote atau path lokal, dan juga `Buffer` se
 ```js
 await sock.sendMessage(jid, {
   video: { url: 'https://example.com/video.mp4' },
-  caption: 'Elaina Video'
+  caption: 'Albedo Video'
 })
 ```
 
@@ -165,7 +165,7 @@ await sock.sendMessage(jid, {
 Opsi string dan opsi gambar boleh dicampur. String biasa tetap mengirim polling teks normal.
 
 > [!NOTE]
-> Polling foto berstatus **Offline** — proto-nya sudah diverifikasi lokal tapi belum pernah dijalankan ke server WhatsApp. Lihat [EXPERIMENTAL.md](https://github.com/rexxzyid/elaina-baileys/blob/main/EXPERIMENTAL.md).
+> Polling foto berstatus **Offline** — proto-nya sudah diverifikasi lokal tapi belum pernah dijalankan ke server WhatsApp. Lihat [EXPERIMENTAL.md](https://github.com/Hema8756/albedo-baileys/blob/main/EXPERIMENTAL.md).
 
 ## Membalas dan mengutip
 
@@ -181,14 +181,14 @@ await sock.sendMessage(jid, { text: 'pong' }, { quoted: message })
 
 ```js
 await sock.sendMessage(jid, {
-  text: 'Elaina Baileys',
+  text: 'Albedo Baileys',
   contextInfo: {
     externalAdReply: {
-      title: 'Elaina Baileys',
+      title: 'Albedo Baileys',
       body: 'Modern WhatsApp Multi-Device library',
       mediaType: 1,
-      thumbnailUrl: 'https://example.com/elaina.jpg',
-      sourceUrl: 'https://www.npmjs.com/package/@rexxhayanasi/elaina-baileys',
+      thumbnailUrl: 'https://example.com/albedo.jpg',
+      sourceUrl: 'https://www.npmjs.com/package/albedo-baileys',
       renderLargerThumbnail: true,
       showAdAttribution: false
     }

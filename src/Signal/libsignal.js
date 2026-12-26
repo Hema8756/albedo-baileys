@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* Albedo Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 
 import { createRequire } from 'node:module';
 import { PreKeyWhisperMessage } from 'libsignal/src/protobufs.js';
