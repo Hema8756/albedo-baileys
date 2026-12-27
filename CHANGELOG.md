@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.12.0
+
+- **WhatsApp Web update** — client revision `1060877666`, WAProto synced
+  (`forwardedInteractiveA2UiMessage`, `originalMessageId`, TEE/transparency/
+  link-offer types, Noise certificate data, QueryIds for contact discovery
+  and group join requests), plus `src/Types/Mex.js` and message-build updates.
+- **23 new Android Native Flow buttons** — `nativeFlowButton` plus 23 helpers
+  with camelCase-to-snake_case wire mapping, typed fallback in
+  `buildNativeFlowButton`, object-button support in
+  `MessageBuilder.Button.addButton`, typings, public API snapshot, tests, and
+  a `verifyargo` fix.
+- Adapted from upstream native-flow/WA-update commits. Upstream credit
+  preserved in `NOTICE.md`/`LICENSE`; copyright of ꜱɪʀ ʙᴀʀʜᴏᴏᴍ —
+  ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁ stays prominent.
+
 ## 1.11.0
 
 - **Protocol hardening** — constant-time Noise leaf-certificate static-key

@@ -1273,6 +1273,7 @@ test('future-proof-unwrap', async () => {
 
     assert.equal(FUTURE_PROOF_MESSAGE_KEYS.includes('audioStickerMessage'), true, 'field 134, added in revision 1047376727');
     assert.equal(FUTURE_PROOF_MESSAGE_KEYS.includes('acp2SettingMessage'), true, 'field 133, a wrapper that used to be left wrapped');
+    assert.equal(FUTURE_PROOF_MESSAGE_KEYS.includes('forwardedInteractiveA2UiMessage'), true, 'field 144, added in revision 1060846557');
 
     const wrapped = { audioStickerMessage: { message: { stickerMessage: { url: 'https://x/y.webp' } } } };
     assert.equal(getContentType(wrapped), 'audioStickerMessage');
@@ -1417,7 +1418,7 @@ test('airich-namespace', async () => {
         assert.equal(typeof MB[name], 'function', `MB.${name} has to be the class`);
     }
     assert.equal(MB.AIRich, AIRich, 'MB holds the same class, not a copy');
-    assert.equal(Object.keys(MB).length, 271, 'the README quotes this count, update both together');
+    assert.equal(Object.keys(MB).length, 295, 'the README quotes this count, update both together');
 
     const lib = await import('../src/index.js');
     for (const builder of [Button, ButtonV2, Carousel, AIRich, Toolkit]) {

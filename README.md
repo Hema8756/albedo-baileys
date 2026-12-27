@@ -46,6 +46,12 @@
 | **Official core** | Rust/WebAssembly `baileys-core` 0.6.1, lazy-loaded via `albedo-baileys/core`. |
 | **Modern runtime** | ESM-first, with TypeScript types included. Requires Node.js 20 or later. |
 
+### What's new in 1.12.0
+
+- **WhatsApp Web update** — client revision updated to `1060877666` and WAProto synced with the latest WhatsApp Web, including `forwardedInteractiveA2UiMessage`, `originalMessageId`, new TEE/transparency/link-offer types, Noise certificate data, and updated QueryIds for contact discovery and group join requests.
+- **23 new Android Native Flow buttons** — `nativeFlowButton` plus 23 helpers (app link, reminder, voice/video call, view product, appointment, request contact info, location request, and more), with camelCase-to-snake_case wire mapping, `text` becoming `display_text`, clear errors for unknown buttons, and object-button support in `MessageBuilder.Button.addButton`. Some are business/payment buttons and many are Android-only, so they may not render on iPhone or Web.
+- Developed and maintained by ꜱɪʀ ʙᴀʀʜᴏᴏᴍ — ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁. Existing bots keep working unchanged.
+
 ### What's new in 1.11.0
 
 - **Protocol hardening** — Noise handshake now verifies the leaf certificate static key in constant time, frame decoding is serialized through a queue so frames cannot interleave, WABinary inflation is bounded (`maxOutputLength`, 32 MiB default) with a binary-node depth limit of 64, and the Argo decoder gained depth limits plus forbidden-key rejection (`__proto__`, `constructor`, `prototype`).
@@ -168,6 +174,12 @@ albedo-baileys is an unofficial library. It is not affiliated with, authorized, 
 | **أداء** | كاش LRU ومنع تكرار الشغل وتحديد التزامن مدمجين. |
 | **الكور الرسمي** | `baileys-core` 0.6.1 بـRust/WebAssembly، بيتحمّل عند الحاجة من `albedo-baileys/core`. |
 | **بيئة حديثة** | ESM أولًا مع أنواع TypeScript مدمجة، وتتطلب Node.js 20 أو أحدث. |
+
+### جديد إصدار 1.12.0
+
+- **تحديث واتساب ويب** — إصدار العميل بقى `1060877666` وWAProto اتزامن مع أحدث واتساب ويب، بحقول جديدة زي `forwardedInteractiveA2UiMessage` و`originalMessageId` وأنواع TEE والشفافية وعروض الربط، واستكمال بيانات شهادة Noise، وتحديث QueryIds لاكتشاف جهات الاتصال وطلبات الانضمام للمجموعات.
+- **23 زر Native Flow أندرويد جديد** — دالة `nativeFlowButton` و23 دالة مساعدة (فتح تطبيق، تذكير، مكالمة صوت/فيديو، عرض منتج، مواعيد، طلب بيانات تواصل أو موقع، وغيرها)، بتحويل أسماء الإعدادات لصيغة واتساب، و`text` بتبقى `display_text`، وخطأ واضح للزر المجهول، ودعم تمرير الزر كأوبجكت في `MessageBuilder.Button.addButton`. بعضها أزرار بيزنس ودفع وكتير منها أندرويد بس، فممكن ما تظهرش على آيفون أو الويب.
+- من تطوير وصيانة ꜱɪʀ ʙᴀʀʜᴏᴏᴍ — ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁، والبوتات الحالية شغالة زي ما هي.
 
 ### جديد إصدار 1.11.0
 
