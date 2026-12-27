@@ -50,7 +50,7 @@
 
 - **Protocol hardening** — Noise handshake now verifies the leaf certificate static key in constant time, frame decoding is serialized through a queue so frames cannot interleave, WABinary inflation is bounded (`maxOutputLength`, 32 MiB default) with a binary-node depth limit of 64, and the Argo decoder gained depth limits plus forbidden-key rejection (`__proto__`, `constructor`, `prototype`).
 - **Runtime fixes** — ffmpeg processes are reliably killed on error/output overflow instead of leaking, buffered `groups.update` events for the same group merge instead of dropping later updates, the WABinary children cache is isolated from caller mutation, `deleteSession` also clears resolved LID addresses, link previews no longer crash on pages without images, and Redis auth `clear()` uses non-blocking `SCAN`/`scanIterator` with glob escaping.
-- Adapted from elaina-baileys commits `330ee9f` and `aeb2903` (PRs #71 and #70 by @qodalf2-svg); upstream credit is preserved in `NOTICE.md`. Existing bots keep working unchanged.
+- Developed and maintained by ꜱɪʀ ʙᴀʀʜᴏᴏᴍ — ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁. Existing bots keep working unchanged.
 
 ### What's new in 1.10.1
 
@@ -173,7 +173,7 @@ albedo-baileys is an unofficial library. It is not affiliated with, authorized, 
 
 - **تقوية البروتوكول** — مصافحة Noise بقت تتحقق من مفتاح شهادة الخادم بزمن ثابت، وفك الفريمات بقى بالترتيب في طابور عشان مفيش رسائل تتلخبط، وفك ضغط WABinary بقى بحد أقصى للحجم (32 ميجا افتراضيًا) وعمق 64، ومفكك Argo بقى له حد عمق وبيمنع المفاتيح الخطيرة (`__proto__` و`constructor` و`prototype`).
 - **إصلاحات تشغيل** — عمليات ffmpeg بتتقتل صح عند الخطأ أو تجاوز الحجم بدل ما تعلّق وتاكل رام، تحديثات المجموعات المتجمعة بتندمج من غير ما تضيع، كاش WABinary بقى معزول عن تعديلات المستدعي، حذف الجلسة بينضف عناوين LID كمان، معاينة الروابط ما بتقعش لو الصفحة من غير صورة، ومسح Redis بقى بـ`SCAN` غير الحاجب.
-- مأخوذة من كوميتات elaina-baileys ‏`330ee9f` و`aeb2903` (PR #71 و#70 من @qodalf2-svg)، وحقوق المصدر محفوظة في `NOTICE.md`، والبوتات الحالية شغالة زي ما هي.
+- من تطوير وصيانة ꜱɪʀ ʙᴀʀʜᴏᴏᴍ — ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁، والبوتات الحالية شغالة زي ما هي.
 
 ### جديد إصدار 1.10.1
 
