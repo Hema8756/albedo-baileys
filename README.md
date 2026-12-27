@@ -46,6 +46,12 @@
 | **Official core** | Rust/WebAssembly `baileys-core` 0.6.1, lazy-loaded via `albedo-baileys/core`. |
 | **Modern runtime** | ESM-first, with TypeScript types included. Requires Node.js 20 or later. |
 
+### What's new in 1.11.0
+
+- **Protocol hardening** — Noise handshake now verifies the leaf certificate static key in constant time, frame decoding is serialized through a queue so frames cannot interleave, WABinary inflation is bounded (`maxOutputLength`, 32 MiB default) with a binary-node depth limit of 64, and the Argo decoder gained depth limits plus forbidden-key rejection (`__proto__`, `constructor`, `prototype`).
+- **Runtime fixes** — ffmpeg processes are reliably killed on error/output overflow instead of leaking, buffered `groups.update` events for the same group merge instead of dropping later updates, the WABinary children cache is isolated from caller mutation, `deleteSession` also clears resolved LID addresses, link previews no longer crash on pages without images, and Redis auth `clear()` uses non-blocking `SCAN`/`scanIterator` with glob escaping.
+- Adapted from elaina-baileys commits `330ee9f` and `aeb2903` (PRs #71 and #70 by @qodalf2-svg); upstream credit is preserved in `NOTICE.md`. Existing bots keep working unchanged.
+
 ### What's new in 1.10.1
 
 - **Official docs and examples, adapted** — guides adapted from the official WhiskeySockets/Baileys documentation now live in `docs/official/` (connection and pairing, messages and media, groups and newsletters, calls and VoIP, troubleshooting, and migration notes), rewritten for the `albedo-baileys` API and its extra helpers.
@@ -162,6 +168,12 @@ albedo-baileys is an unofficial library. It is not affiliated with, authorized, 
 | **أداء** | كاش LRU ومنع تكرار الشغل وتحديد التزامن مدمجين. |
 | **الكور الرسمي** | `baileys-core` 0.6.1 بـRust/WebAssembly، بيتحمّل عند الحاجة من `albedo-baileys/core`. |
 | **بيئة حديثة** | ESM أولًا مع أنواع TypeScript مدمجة، وتتطلب Node.js 20 أو أحدث. |
+
+### جديد إصدار 1.11.0
+
+- **تقوية البروتوكول** — مصافحة Noise بقت تتحقق من مفتاح شهادة الخادم بزمن ثابت، وفك الفريمات بقى بالترتيب في طابور عشان مفيش رسائل تتلخبط، وفك ضغط WABinary بقى بحد أقصى للحجم (32 ميجا افتراضيًا) وعمق 64، ومفكك Argo بقى له حد عمق وبيمنع المفاتيح الخطيرة (`__proto__` و`constructor` و`prototype`).
+- **إصلاحات تشغيل** — عمليات ffmpeg بتتقتل صح عند الخطأ أو تجاوز الحجم بدل ما تعلّق وتاكل رام، تحديثات المجموعات المتجمعة بتندمج من غير ما تضيع، كاش WABinary بقى معزول عن تعديلات المستدعي، حذف الجلسة بينضف عناوين LID كمان، معاينة الروابط ما بتقعش لو الصفحة من غير صورة، ومسح Redis بقى بـ`SCAN` غير الحاجب.
+- مأخوذة من كوميتات elaina-baileys ‏`330ee9f` و`aeb2903` (PR #71 و#70 من @qodalf2-svg)، وحقوق المصدر محفوظة في `NOTICE.md`، والبوتات الحالية شغالة زي ما هي.
 
 ### جديد إصدار 1.10.1
 

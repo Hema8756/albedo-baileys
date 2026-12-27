@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.11.0
+
+- **Protocol hardening** — constant-time Noise leaf-certificate static-key
+  verification, serialized frame-decode queue, bounded WABinary inflation
+  (`maxOutputLength`, 32 MiB default, node depth 64), and Argo decoder depth
+  limits with forbidden-key rejection (`__proto__`, `constructor`,
+  `prototype`).
+- **Runtime fixes** — ffmpeg kill leak on error/overflow, buffered
+  `groups.update` merging, WABinary cache isolation, `deleteSession` LID
+  cleanup, link-preview guard for imageless pages, and Redis `clear()` via
+  non-blocking SCAN/scanIterator with glob escaping.
+- Adapted from elaina-baileys commits `330ee9f` and `aeb2903`
+  (PRs #71 and #70 by @qodalf2-svg). Upstream credit preserved in
+  `NOTICE.md`.
+- Tests in `test/transport-protocol-hardening.test.js` and
+  `test/runtime-media-buffer-auth.test.js`.
+
 ## 1.10.1
 
 - **Official docs and examples, adapted** — guides adapted from the official

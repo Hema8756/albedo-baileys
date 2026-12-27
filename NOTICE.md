@@ -25,3 +25,11 @@ Since 1.10.1 the guides in `docs/official/` and the programs in
 `examples/` are adapted from the official WhiskeySockets/Baileys
 documentation and examples (MIT, https://github.com/WhiskeySockets/Baileys),
 rewritten for the albedo-baileys API.
+
+Since 1.11.0 the protocol-hardening and runtime fixes (Noise leaf-key
+verification, serialized frame decode, bounded WABinary/Argo decoding,
+ffmpeg kill, groups.update merge, WABinary cache isolation, deleteSession
+LID cleanup, link-preview guard, Redis SCAN) are adapted from
+elaina-baileys commits 330ee9f and aeb2903 (PRs #71 and #70 by
+@qodalf2-svg, https://github.com/rexxzyid/elaina-baileys), with upstream
+credit preserved here and in `LICENSE`.
