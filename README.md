@@ -11,7 +11,7 @@
 <p>
   <a href="https://www.npmjs.com/package/albedo-baileys"><img src="https://img.shields.io/npm/v/albedo-baileys?style=flat-square&color=111111&label=npm" alt="npm version" /></a>
   <img src="https://img.shields.io/badge/Node.js-%3E%3D20-111111?style=flat-square" alt="Node.js 20 or later" />
-  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license" />
+  <img src="https://img.shields.io/badge/copyright-%C2%A9%20SIR%20BARHOOM-111111?style=flat-square" alt="Copyright SIR BARHOOM" />
 </p>
 
 <p>
@@ -256,8 +256,10 @@ sock.ev.on('connection.update', ({ connection }) => {
 
 ## License
 
-[MIT](LICENSE)
+### © 2026 ꜱɪʀ ʙᴀʀʜᴏᴏᴍ — ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁
 
-© ꜱɪʀ ʙᴀʀʜᴏᴏᴍ — ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁
+**albedo-baileys** is developed and maintained by **ꜱɪʀ ʙᴀʀʜᴏᴏᴍ (Ibrahim)**, leader of **⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁**.
 
-<small>Portions of this software are subject to the MIT license notices retained in LICENSE / NOTICE.</small>
+Copyright © 2026 ꜱɪʀ ʙᴀʀʜᴏᴏᴍ. All rights to the albedo-baileys name, identity, and original work in this project belong to its author.
+
+See [LICENSE](LICENSE) for the license terms and [NOTICE.md](NOTICE.md) for third-party notices.

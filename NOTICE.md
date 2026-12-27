@@ -33,3 +33,5 @@ LID cleanup, link-preview guard, Redis SCAN) are adapted from
 elaina-baileys commits 330ee9f and aeb2903 (PRs #71 and #70 by
 @qodalf2-svg, https://github.com/rexxzyid/elaina-baileys), with upstream
 credit preserved here and in `LICENSE`.
+
+<small>Portions of this software are subject to the MIT license notices retained in LICENSE.</small>
