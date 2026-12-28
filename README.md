@@ -46,6 +46,28 @@
 | **Official core** | Rust/WebAssembly `baileys-core` 0.6.1, lazy-loaded via `albedo-baileys/core`. |
 | **Modern runtime** | ESM-first, with TypeScript types included. Requires Node.js 20 or later. |
 
+### What's new in 1.13.0
+
+- **Mobile (primary) transport** — connect over native mobile TCP Noise
+  `WA 05 03` with iOS/Android device profiles and a live app-version refresh
+  before connecting (`mobile`, `mobileDevice`, `mobileVersion`, `mobileMeta`,
+  `refreshVersion`), instead of only the WebSocket companion transport.
+- **Native registration** — register a number through the native `/v2` flow:
+  X25519 ENC + AES-256-GCM, Android/iOS APK tokens, verification-method
+  fallback, captcha challenge, 2FA and canonical-number adoption, with an APK
+  material parser and a Play Store downloader.
+- **Push and attestation** — FCM/APNs tokens with a push-code listener,
+  software/Frida attestation, `integrity_payload`/`gpia` probe answers and
+  ACS privatestats.
+- **Passkey and primary linking** — passkey companion linking
+  (`sendPasskeyResponse`, `sendPasskeyConfirmation`) and primary companion
+  approval by code or QR (`approveCompanionCode`, `approveCompanionQr`), with
+  a link journal, a primary message store and a HistorySync exporter.
+- **Session utilities** — session/version checks and a persistent device
+  cache, plus 30 new tests.
+- Developed and maintained by ꜱɪʀ ʙᴀʀʜᴏᴏᴍ — ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁.
+  Existing bots keep working unchanged; mobile mode is opt-in.
+
 ### What's new in 1.12.0
 
 - **WhatsApp Web update** — client revision updated to `1060877666` and WAProto synced with the latest WhatsApp Web, including `forwardedInteractiveA2UiMessage`, `originalMessageId`, new TEE/transparency/link-offer types, Noise certificate data, and updated QueryIds for contact discovery and group join requests.
@@ -174,6 +196,25 @@ albedo-baileys is an unofficial library. It is not affiliated with, authorized, 
 | **أداء** | كاش LRU ومنع تكرار الشغل وتحديد التزامن مدمجين. |
 | **الكور الرسمي** | `baileys-core` 0.6.1 بـRust/WebAssembly، بيتحمّل عند الحاجة من `albedo-baileys/core`. |
 | **بيئة حديثة** | ESM أولًا مع أنواع TypeScript مدمجة، وتتطلب Node.js 20 أو أحدث. |
+
+### جديد إصدار 1.13.0
+
+- **اتصال كموبايل (حساب أساسي)** — الاتصال عبر نقل TCP موبايل أصلي Noise
+  `WA 05 03` ببروفايلات جهاز iOS/Android وتحديث نسخة التطبيق حي قبل الاتصال
+  (`mobile` و`mobileDevice` و`mobileVersion` و`mobileMeta` و`refreshVersion`)،
+  بدل اتصال الويب كجهاز مرتبط بس.
+- **تسجيل أصلي** — تسجيل رقم عبر تدفق `/v2` الأصلي: تشفير X25519 مع
+  AES-256-GCM، وتوكنات APK أندرويد/iOS، وبدائل لطرق التحقق، وتحدي كابتشا،
+  وتحقق بخطوتين، واعتماد الرقم الأساسي، مع محلّل مواد APK ومنزّل Play Store.
+- **إشعارات وattestation** — توكنات FCM/APNs ومستمع أكواد push، وattestation
+  برمجي/Frida، وردود على فحوص `integrity_payload` و`gpia`، وACS privatestats.
+- **Passkey وربط أساسي** — ربط جهاز مرتبط بـpasskey
+  (`sendPasskeyResponse` و`sendPasskeyConfirmation`) وموافقة الحساب الأساسي
+  على ربط جهاز بكود أو QR (`approveCompanionCode` و`approveCompanionQr`)،
+  مع سجل ربط ومخزن رسايل أساسي ومصدّر HistorySync.
+- **أدوات جلسة** — فحص جلسة ونسخة وكاش جهاز ثابت، و30 اختبارًا جديدًا.
+- من تطوير وصيانة ꜱɪʀ ʙᴀʀʜᴏᴏᴍ — ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁،
+  والبوتات الحالية شغالة زي ما هي، ووضع الموبايل اختياري.
 
 ### جديد إصدار 1.12.0
 

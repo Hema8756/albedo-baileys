@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.13.0
+
+- **Mobile primary transport** — native mobile TCP Noise `WA 05 03` with
+  iOS/Android device profiles and live version refresh before connecting.
+- **Native `/v2` registration** — X25519 ENC + AES-256-GCM, Android/iOS APK
+  tokens, verification fallback, captcha, 2FA, canonical-number adoption,
+  APK material parser and Play Store downloader.
+- **Push/attestation** — FCM/APNs tokens and push-code listener,
+  software/Frida attestation, `integrity_payload`/`gpia` probe answers,
+  ACS privatestats.
+- **Passkey + primary linking** — passkey companion linking, primary
+  companion approval by code/QR, link journal, primary message store and
+  HistorySync exporter; session/version utilities and persistent device
+  cache; 30 new tests.
+- Adapted from the upstream `feat/android-companion` update. Upstream
+  credit preserved in `NOTICE.md`/`LICENSE`; copyright of ꜱɪʀ ʙᴀʀʜᴏᴏᴍ —
+  ⌁ 𝐅𝐋𝐀𝐒𝐇 𝐓𝐄𝐀𝐌 ⌁ stays prominent. Mobile mode is opt-in; existing
+  companion bots are unchanged.
+
 ## 1.12.0
 
 - **WhatsApp Web update** — client revision `1060877666`, WAProto synced

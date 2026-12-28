@@ -13,3 +13,5 @@ The albedo-baileys name, identity, branding, packaging, documentation, examples,
 ---
 
 <small>Portions of this software derive from upstream Baileys / elaina-baileys work (including MessageBuilder, baileys-voip, baileys-core, docs/examples, and fixes by @qodalf2-svg) and are subject to the MIT license notices retained in LICENSE.</small>
+
+<small>Portions of the native mobile transport, device/registration emulation, attestation helpers, push transports, passkey linking and primary companion approval reference implementation are adapted from whalibmob by Kunboruto20 (MIT), https://github.com/Kunboruto20/whalibmob. The MIT license and attribution apply to those adapted portions.</small>
